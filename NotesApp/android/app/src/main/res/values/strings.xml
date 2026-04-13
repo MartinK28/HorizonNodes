@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Horizon Nodes</string>
+    <string name="title_activity_main">Horizon Nodes</string>
+    <string name="package_name">de.horizonnodes</string>
+    <string name="custom_url_scheme">de.horizonnodes</string>
+</resources>

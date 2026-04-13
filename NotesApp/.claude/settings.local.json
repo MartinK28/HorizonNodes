@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(export PATH=\"/home/martin/.local/share/zed/node/node-v22.5.1-linux-x64/bin:$PATH\")",
+      "Bash(node --version:*)",
+      "Bash(npm:*)",
+      "Bash(node install.js:*)",
+      "Bash(node -e:*)",
+      "Bash(ln:*)",
+      "Bash(node_modules/.bin/tsc:*)",
+      "Bash(node_modules/.bin/vite build:*)",
+      "Bash(ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm install:*)",
+      "Bash(/home/martin/Documents/CodingTests/NotesApp/node_modules/.bin/vite build:*)",
+      "Bash(node /home/martin/Documents/CodingTests/NotesApp/node_modules/.bin/vite build:*)"
+    ]
+  }
+}

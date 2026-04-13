@@ -1,0 +1,250 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Google Sans', 'Segoe UI', Roboto, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 dark:bg-gray-600 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-400 dark:bg-gray-500;
+  }
+}
+
+@layer components {
+  /* Masonry grid for notes */
+  .notes-masonry {
+    column-count: 1;
+    column-gap: 12px;
+  }
+  @media (min-width: 480px) {
+    .notes-masonry { column-count: 2; }
+  }
+  @media (min-width: 768px) {
+    .notes-masonry { column-count: 3; }
+  }
+  @media (min-width: 1100px) {
+    .notes-masonry { column-count: 4; }
+  }
+  @media (min-width: 1400px) {
+    .notes-masonry { column-count: 5; }
+  }
+
+  .notes-masonry-item {
+    break-inside: avoid;
+    margin-bottom: 12px;
+  }
+
+  /* Note card */
+  .note-card {
+    @apply relative rounded-xl border transition-all duration-150 cursor-pointer select-none;
+  }
+  .note-card:hover {
+    @apply shadow-md;
+  }
+
+  /* Markdown preview inside notes */
+  .markdown-preview {
+    @apply text-sm leading-relaxed;
+    overflow: hidden;
+  }
+  .markdown-preview h1,
+  .markdown-preview h2,
+  .markdown-preview h3,
+  .markdown-preview h4 {
+    @apply font-semibold mt-2 mb-1;
+  }
+  .markdown-preview h1 { @apply text-base; }
+  .markdown-preview h2 { @apply text-sm; }
+  .markdown-preview h3 { @apply text-xs; }
+  .markdown-preview p { @apply mb-1; }
+  .markdown-preview ul,
+  .markdown-preview ol {
+    @apply pl-4 mb-1;
+  }
+  .markdown-preview ul { @apply list-disc; }
+  .markdown-preview ol { @apply list-decimal; }
+  .markdown-preview li { @apply mb-0.5; }
+  .markdown-preview code {
+    @apply font-mono text-xs bg-black/10 dark:bg-white/10 rounded px-1 py-0.5;
+  }
+  .markdown-preview pre {
+    @apply font-mono text-xs bg-black/10 dark:bg-white/10 rounded p-2 overflow-x-auto mb-2;
+  }
+  .markdown-preview pre code {
+    @apply bg-transparent p-0;
+  }
+  .markdown-preview blockquote {
+    @apply border-l-2 border-current pl-3 opacity-70 my-1;
+  }
+  .markdown-preview a {
+    @apply underline;
+  }
+  .markdown-preview strong { @apply font-semibold; }
+  .markdown-preview em { @apply italic; }
+  .markdown-preview hr {
+    @apply border-current opacity-20 my-2;
+  }
+
+  /* Wiki-link styles */
+  .wiki-link {
+    color: #d97706;
+    text-decoration: underline;
+    text-decoration-style: solid;
+    cursor: pointer;
+    border-radius: 2px;
+    padding: 0 1px;
+    transition: background-color 0.1s;
+  }
+  .wiki-link:hover {
+    background-color: rgba(251, 191, 36, 0.15);
+    color: #b45309;
+  }
+  .dark .wiki-link {
+    color: #fbbf24;
+  }
+  .dark .wiki-link:hover {
+    background-color: rgba(251, 191, 36, 0.12);
+    color: #fcd34d;
+  }
+  .wiki-link-broken {
+    color: #9ca3af;
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    cursor: default;
+  }
+
+  /* Editor markdown area */
+  .editor-content {
+    @apply w-full resize-none outline-none bg-transparent text-sm leading-relaxed font-mono;
+  }
+
+  /* Toolbar button */
+  .toolbar-btn {
+    @apply p-2 rounded-lg text-gray-500 dark:text-gray-400
+           hover:bg-black/5 dark:hover:bg-white/10
+           hover:text-gray-800 dark:hover:text-gray-100
+           transition-colors duration-100;
+  }
+
+  /* Tag pill */
+  .tag-pill {
+    @apply inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full
+           bg-black/10 dark:bg-white/15
+           text-gray-700 dark:text-gray-300
+           cursor-pointer hover:bg-black/15 dark:hover:bg-white/20
+           transition-colors;
+  }
+
+  /* ── Task styles (markdown preview + TasksView) ─────────────── */
+  .task-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin: 2px 0;
+    list-style: none;
+  }
+  .task-checkbox {
+    cursor: pointer;
+    accent-color: #f59e0b;
+    width: 15px;
+    height: 15px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  .task-text {
+    flex: 1;
+    line-height: 1.5;
+  }
+  .task-strikethrough {
+    text-decoration: line-through;
+    opacity: 0.5;
+  }
+  .task-done {
+    opacity: 0.6;
+  }
+  .due-badge {
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 9999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .due-badge.overdue {
+    background: #fee2e2;
+    color: #dc2626;
+  }
+  .dark .due-badge.overdue {
+    background: rgba(220, 38, 38, 0.2);
+    color: #fca5a5;
+  }
+  .due-badge.today {
+    background: #fef3c7;
+    color: #d97706;
+  }
+  .dark .due-badge.today {
+    background: rgba(217, 119, 6, 0.2);
+    color: #fcd34d;
+  }
+  .due-badge.upcoming {
+    background: #f3f4f6;
+    color: #6b7280;
+  }
+  .dark .due-badge.upcoming {
+    background: rgba(107, 114, 128, 0.2);
+    color: #9ca3af;
+  }
+  .priority-dot {
+    font-size: 10px;
+    margin-right: 2px;
+    flex-shrink: 0;
+  }
+  .priority-dot.priority-high { color: #ef4444; }
+  .priority-dot.priority-medium { color: #f59e0b; }
+  .priority-dot.priority-low { color: #22c55e; }
+
+  /* Override default list-disc for task-items */
+  .markdown-preview ul li.task-item {
+    list-style: none;
+    margin-left: -1rem;
+  }
+
+  /* Sidebar item */
+  .sidebar-item {
+    @apply flex items-center gap-3 px-3 py-2 rounded-full
+           text-sm font-medium text-gray-700 dark:text-gray-300
+           hover:bg-gray-100 dark:hover:bg-gray-800
+           cursor-pointer transition-colors duration-100;
+  }
+  .sidebar-item.active {
+    @apply bg-yellow-100 dark:bg-yellow-900/30
+           text-yellow-800 dark:text-yellow-200
+           font-semibold;
+  }
+}
